@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry My Love 💙</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f9ff, #e0e7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .avatar {
+      font-size: 60px;
+      margin-bottom: 10px;
+      transition: transform 0.6s ease;
+    }
+
+    .jump {
+      transform: translateY(-20px) scale(1.1);
+    }
+
+    button {
+      background: #6366f1;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #4f46e5;
+      transform: scale(1.05);
+    }
+
+    .bouquet {
+      position: relative;
+      display: none;
+      font-size: 50px;
+      margin-top: 15px;
+      animation: slideUp 0.8s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .banner {
+      display: none;
+      margin-top: 20px;
+      background: #fde2e4;
+      color: #b91c1c;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 15px;
+      color: #444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Sad avatar shown on load -->
+    <div class="avatar" id="avatar">
+      <svg id="face" width="80" height="80" viewBox="0 0 100 100">
+        <!-- Face -->
+        <circle cx="50" cy="50" r="40" fill="#fde68a" />
+        <!-- Eyes -->
+        <circle cx="35" cy="40" r="4" fill="#333" />
+        <circle cx="65" cy="40" r="4" fill="#333" />
+        <!-- Sad mouth -->
+        <path id="mouth" d="M35 65 Q50 55 65 65" stroke="#333" stroke-width="3" fill="none" />
+      </svg>
+    </div>
+
+    <div class="note">I have something to say…</div>
+
+    <!-- Click me button -->
+    <button id="clickBtn" onclick="apologize()">Click me</button>
+
+    <!-- Bouquet + banner after click -->
+    <div class="bouquet" id="bouquet">💐</div>
+    <div class="banner" id="banner">Sorry my love ❤️</div>
+  </div>
+
+  <script>
+    function apologize() {
+      const avatar = document.getElementById('avatar');
+      const button = document.getElementById('clickBtn');
+      const bouquet = document.getElementById('bouquet');
+      const banner = document.getElementById('banner');
+
+      // Change avatar & animate jump
+      document.getElementById('mouth').setAttribute('d','M35 60 Q50 70 65 60');
+      avatar.classList.add('jump');
+
+      // Show bouquet and banner
+      bouquet.style.display = 'block';
+      bouquet.style.animation = 'slideUp 0.8s ease-out forwards';
+      banner.style.display = 'block';
+
+      // Hide button
+      button.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
